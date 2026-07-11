@@ -1,5 +1,5 @@
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -20,6 +20,7 @@ import { EditorSettingsService } from 'src/app/services/editor-options/editor-op
     ReactiveFormsModule
 ],
   templateUrl: './editor-options-dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './editor-options-dialog.component.scss'
 })
 export class EditorOptionsDialogComponent implements OnInit, OnDestroy {

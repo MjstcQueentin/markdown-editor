@@ -1,6 +1,6 @@
 import { TextFieldModule } from '@angular/cdk/text-field';
 
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -19,6 +19,7 @@ import { EditorSettingsService } from 'src/app/services/editor-options/editor-op
     TextFieldModule
 ],
   templateUrl: './add-image-dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './add-image-dialog.component.scss'
 })
 export class AddImageDialogComponent {
