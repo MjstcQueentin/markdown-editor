@@ -15,6 +15,7 @@ import { EditorOptionsDialogComponent } from './dialogs/editor-options-dialog/ed
 import { EditorSettingsService } from './services/editor-options/editor-options.service';
 import { FileSharerService } from './services/file-sharer/file-sharer.service';
 import { FileSystemService } from './services/file-system/file-system.service';
+import { MatIconRegistry } from "@angular/material/icon";
 
 @Component({
   selector: 'app-root',
@@ -38,6 +39,7 @@ export class AppComponent implements OnInit {
   constructor(
     private _breakpointObserver: BreakpointObserver,
     private _title: Title,
+    private _iconRegistry: MatIconRegistry,
     private _dialog: MatDialog,
     private _snackBar: MatSnackBar,
     private _settingsService: EditorSettingsService,
@@ -54,6 +56,8 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this._iconRegistry.setDefaultFontSetClass("material-symbols-outlined");
+
     if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
       document.querySelector("meta[name='theme-color']")?.setAttribute("content", "#15121a");
     }
