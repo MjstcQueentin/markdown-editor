@@ -1,9 +1,9 @@
 import { BreakpointObserver } from "@angular/cdk/layout";
 import { Component, ElementRef, HostListener, OnInit, ViewChild, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, Validators } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Title } from '@angular/platform-browser';
 import { AboutDialogComponent } from './dialogs/about-dialog/about-dialog.component';
 import { AddCodeblockDialogComponent } from './dialogs/add-codeblock-dialog/add-codeblock-dialog.component';
@@ -15,14 +15,30 @@ import { EditorOptionsDialogComponent } from './dialogs/editor-options-dialog/ed
 import { EditorSettingsService } from './services/editor-options/editor-options.service';
 import { FileSharerService } from './services/file-sharer/file-sharer.service';
 import { FileSystemService } from './services/file-system/file-system.service';
-import { MatIconRegistry } from "@angular/material/icon";
+import { MatIconModule, MatIconRegistry } from "@angular/material/icon";
+import { MatButtonModule } from "@angular/material/button";
+import { MatDividerModule } from "@angular/material/divider";
+import { MatMenuModule } from "@angular/material/menu";
+import { MatToolbarModule } from "@angular/material/toolbar";
+import { MatTooltipModule } from "@angular/material/tooltip";
+import { MarkdownComponent } from "ngx-markdown";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  imports: [
+    MarkdownComponent,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatMenuModule,
+    MatSnackBarModule,
+    MatToolbarModule,
+    MatTooltipModule,
+    ReactiveFormsModule,
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class AppComponent implements OnInit {
   @ViewChild("text") textarea: ElementRef<HTMLTextAreaElement>;
@@ -497,4 +513,3 @@ export class AppComponent implements OnInit {
     }
   }
 }
-
