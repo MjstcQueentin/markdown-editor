@@ -1,6 +1,12 @@
 {
   "name": "markdown-editor",
-  "version": "2.4.0",
+  "version": "2.6.0",
+  "author": {
+    "name": "Quentin Pugeat",
+    "email": "contact@quentinpugeat.fr",
+    "url": "https://www.quentinpugeat.fr"
+  },
+  "license": "MIT",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
